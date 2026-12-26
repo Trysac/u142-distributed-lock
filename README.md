@@ -2,6 +2,8 @@
 
 Lease-based distributed locks with strictly monotonic fencing tokens in Go.
 
+**The bundled store is in memory,** so it only coordinates one process. To lock across machines, implement the `Store` interface on a shared database.
+
 ## The Problem
 
 In distributed systems, a process can pause (GC, page faults, etc.) after its lease expires. If it resumes and writes to shared storage, it can corrupt data being concurrently written by a new lock holder. Simple timeouts are insufficient; the known fix is using a fencing token validated at write-time by the protected resource.
